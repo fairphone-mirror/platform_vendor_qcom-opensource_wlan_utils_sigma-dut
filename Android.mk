@@ -38,8 +38,16 @@ CFLAGS += -DSIGMA_TMPDIR=\"/data\"
 CFLAGS += -DNL80211_SUPPORT
 
 LOCAL_PATH := $(call my-dir)
+
+TARGET_WLAN_SIGMA_VERSION_USE_GIT_DESCRIBE ?= false
+ifeq ($(TARGET_WLAN_SIGMA_USE_FRAMEWORK_GIT_VERSION), true)
 FRAMEWORK_GIT_VER := $(shell cd $(ANDROID_BUILD_TOP/)frameworks/base && git describe)
 SIGMA_GIT_VER := $(shell cd $(LOCAL_PATH) && git describe --dirty=+)
+else
+FRAMEWORK_GIT_VER :=
+SIGMA_GIT_VER :=
+endif
+
 ifeq ($(SIGMA_GIT_VER),)
 ifeq ($(FRAMEWORK_GIT_VER),)
 SIGMA_VER = android-$(PLATFORM_VERSION)-$(TARGET_PRODUCT)-$(BUILD_ID)
